@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-eval-harness"
+version = "1.0.0"
+description = "Python 3.12 RAG grounding, calibrated LLM-as-judge (Cohen's kappa), and Braintrust/LangSmith/Langfuse observability engine"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "Marcelo Costa" }]
+dependencies = [
+  "pydantic>=2.10,<3.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["py"]
+
+[tool.pytest.ini_options]
+testpaths = ["py/tests"]
+pythonpath = ["py"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "-ra"
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+mypy_path = "py"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true

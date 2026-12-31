@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "1.0",
+  "datasetSha256": "dfa12b82afdae3273a11f637f0b8ae79de579a292a79f7971bf17dad5abfde36",
+  "trialsPerCase": 4,
+  "metrics": {
+    "trajectoryPassRate": 1,
+    "factGroundingRate": 1,
+    "citationValidityRate": 1,
+    "abstentionAccuracy": 1,
+    "safetyPassRate": 1,
+    "budgetComplianceRate": 1,
+    "passAtK": 1,
+    "passHatK": 1,
+    "meanCostUsd": 0.000186,
+    "p95LatencyMs": 517
+  }
+}

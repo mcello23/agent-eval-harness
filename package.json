@@ -1,0 +1,42 @@
+{
+  "name": "agent-eval-harness",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Polyglot (TypeScript + Python 3.12) AI agent & RAG evaluation infrastructure built from scratch: deterministic tool-call trajectory assertions, calibrated LLM-as-judge (Cohen's kappa), pass^k reliability, cost/latency budgets, Braintrust / LangSmith / Langfuse sinks, and CI regression gates.",
+  "homepage": "https://www.marcelo-costa.com/courses/agent-evals",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mcello23/agent-eval-harness.git"
+  },
+  "bugs": {
+    "url": "https://github.com/mcello23/agent-eval-harness/issues"
+  },
+  "license": "MIT",
+  "author": "Marcelo Costa",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test:ts": "vitest run",
+    "test:py": "pytest py/tests -q",
+    "typecheck:py": "mypy py/agent_eval_harness",
+    "test": "npm run typecheck && npm run test:ts && npm run typecheck:py && npm run test:py",
+    "eval": "tsx ts/src/cli.ts --profile golden --trials 4 --report reports/html/index.html",
+    "eval:regressed": "tsx ts/src/cli.ts --profile skip-policy-check --trials 4",
+    "eval:flaky": "tsx ts/src/cli.ts --profile stochastic-75 --trials 4",
+    "eval:py": "PYTHONPATH=py python3 -m agent_eval_harness.cli --mode golden",
+    "eval:py:naive-judge": "PYTHONPATH=py python3 -m agent_eval_harness.cli --mode naive-judge",
+    "update:baseline": "tsx ts/src/cli.ts --profile golden --trials 4 --update-baseline --report reports/html/index.html"
+  },
+  "dependencies": {
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "tsx": "^4.19.3",
+    "typescript": "~5.8.2",
+    "vitest": "^3.0.9"
+  }
+}

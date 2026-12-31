@@ -1,0 +1,91 @@
+name: Agent Eval Harness CI Gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  typescript-eval-gate:
+    name: TypeScript Engine & pass^k Gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install TypeScript dependencies
+        run: npm ci
+
+      - name: Strict TypeScript typecheck & Vitest suite
+        run: |
+          npm run typecheck
+          npm run test:ts
+
+      - name: Run Golden Dataset Eval Gate & publish summary
+        run: |
+          npx tsx ts/src/cli.ts \
+            --profile golden \
+            --trials 4 \
+            --k 3 \
+            --report reports/html/index.html \
+            --markdown reports/out/pr-gate.md
+          cat reports/out/pr-gate.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Verify gate blocks policy regression & stochastic flakes
+        run: |
+          if npx tsx ts/src/cli.ts --profile skip-policy-check --trials 4; then
+            echo "Expected skip-policy-check to fail the CI gate!"
+            exit 1
+          fi
+          if npx tsx ts/src/cli.ts --profile stochastic-75 --trials 4; then
+            echo "Expected stochastic-75 to fail the pass^3 gate!"
+            exit 1
+          fi
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: agent-eval-scorecard
+          path: |
+            reports/html/index.html
+            reports/out/pr-gate.md
+
+  python-judge-and-rag-gate:
+    name: Python 3.12 RAG & Judge Calibration Gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - name: Install Python 3.12 dependencies
+        run: pip install -r requirements.txt
+
+      - name: Strict mypy typecheck & pytest suite
+        run: |
+          mypy py/agent_eval_harness
+          pytest py/tests -v
+
+      - name: Run RAG Grounding & Cohen's Kappa Calibration Gate
+        run: |
+          PYTHONPATH=py python -m agent_eval_harness.cli --mode golden
+          if PYTHONPATH=py python -m agent_eval_harness.cli --mode naive-judge; then
+            echo "Expected uncalibrated judge to fail Cohen's kappa gate!"
+            exit 1
+          fi

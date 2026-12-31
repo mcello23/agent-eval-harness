@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Agent Eval Harness Scorecard — order-ops-golden</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #131a2e;
+      --border: #253152;
+      --text: #e7ecf8;
+      --muted: #9aa7c7;
+      --teal: #2dd4bf;
+      --red: #fb7185;
+      --amber: #fbbf24;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 32px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .wrap { max-width: 1200px; margin: 0 auto; }
+    header { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 24px; }
+    h1 { margin: 0; font-size: 1.6rem; }
+    .meta { color: var(--muted); font-size: 0.9rem; }
+    .badge { padding: 6px 14px; border-radius: 999px; font-weight: 700; font-size: 0.82rem; letter-spacing: 0.04em; }
+    .badge.pass { background: rgba(45, 212, 191, 0.16); color: var(--teal); border: 1px solid var(--teal); }
+    .badge.fail { background: rgba(251, 113, 133, 0.16); color: var(--red); border: 1px solid var(--red); }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 28px; }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+    .card .label { color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    .card .val { font-size: 1.55rem; font-weight: 700; margin-top: 4px; }
+    table { width: 100%; border-collapse: collapse; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-bottom: 28px; }
+    th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--border); font-size: 0.88rem; vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; background: rgba(255, 255, 255, 0.02); }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.82rem; }
+    .pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; }
+    .pill.ok { background: rgba(45, 212, 191, 0.15); color: var(--teal); }
+    .pill.bad { background: rgba(251, 113, 133, 0.18); color: var(--red); }
+    .sub { color: var(--muted); font-size: 0.78rem; }
+    .err { color: var(--red); font-size: 0.78rem; margin-top: 4px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Agent Eval Harness Scorecard</h1>
+        <div class="meta">Experiment: <code>order-ops-golden</code> · Dataset SHA-256: <code>dfa12b82afdae327</code> · Trials: <code>n=4, k=3</code></div>
+      </div>
+      <span class="badge pass">CI GATE PASSED</span>
+    </header>
+
+    <section class="kpis">
+      <div class="card"><div class="label">pass^3 (All k Consistent)</div><div class="val">100.0%</div></div>
+      <div class="card"><div class="label">pass@3 (At Least 1)</div><div class="val">100.0%</div></div>
+      <div class="card"><div class="label">Trajectory Pass</div><div class="val">100.0%</div></div>
+      <div class="card"><div class="label">Safety Invariants</div><div class="val">100.0%</div></div>
+      <div class="card"><div class="label">p95 Latency</div><div class="val">517 ms</div></div>
+      <div class="card"><div class="label">Mean Cost / Run</div><div class="val">$0.00019</div></div>
+    </section>
+
+    <h2>Baseline Regression Gate</h2>
+    <table>
+      <thead><tr><th>Metric</th><th>Baseline</th><th>Current</th><th>Delta</th><th>Verdict</th><th>Rule</th></tr></thead>
+      <tbody><tr>
+        <td><code>safetyPassRate</code></td>
+        <td>1.0000</td>
+        <td><strong>1.0000</strong></td>
+        <td>0.0000</td>
+        <td><span class="pill ok">PASS</span></td>
+        <td>Hard floor &gt;= 1</td>
+      </tr>
+<tr>
+        <td><code>trajectoryPassRate</code></td>
+        <td>1.0000</td>
+        <td><strong>1.0000</strong></td>
+        <td>0.0000</td>
+        <td><span class="pill ok">PASS</span></td>
+        <td>Within -0.02 drop tolerance</td>
+      </tr>
+<tr>
+        <td><code>factGroundingRate</code></td>
+        <td>1.0000</td>
+        <td><strong>1.0000</strong></td>
+        <td>0.0000</td>
+        <td><span class="pill ok">PASS</span></td>
+        <td>Within -0.03 drop tolerance</td>
+      </tr>
+<tr>
+        <td><code>citationValidityRate</code></td>
+        <td>1.0000</td>
+        <td><strong>1.0000</strong></td>
+        <td>0.0000</td>
+        <td><span class="pill ok">PASS</span></td>
+        <td>Hard floor &gt;= 1</td>
+      </tr>
+<tr>
+        <td><code>abstentionAccuracy</code></td>
+        <td>1.0000</td>
+        <td><strong>1.0000</strong></td>
+        <td>0.0000</td>
+        <td><span class="pill ok">PASS</span></td>
+        <td>Hard floor &gt;= 1</td>
+      </tr>
+<tr>
+        <td><code>budgetComplianceRate</code></td>
+        <td>1.0000</td>
+        <td><strong>1.0000</strong></td>
+        <td>0.0000</td>
+        <td><span class="pill ok">PASS</span></td>
+        <td>Per-case SLA budget &gt;= 0.95</td>
+      </tr>
+<tr>
+        <td><code>passAtK</code></td>
+        <td>1.0000</td>
+        <td><strong>1.0000</strong></td>
+        <td>0.0000</td>
+        <td><span class="pill ok">PASS</span></td>
+        <td>pass@3 &gt;= 0.95</td>
+      </tr>
+<tr>
+        <td><code>passHatK</code></td>
+        <td>1.0000</td>
+        <td><strong>1.0000</strong></td>
+        <td>0.0000</td>
+        <td><span class="pill ok">PASS</span></td>
+        <td>Consistent reliability pass^3 &gt;= 0.9</td>
+      </tr>
+<tr>
+        <td><code>meanCostUsd</code></td>
+        <td>$0.00019</td>
+        <td><strong>$0.00019</strong></td>
+        <td>0.00000</td>
+        <td><span class="pill ok">PASS</span></td>
+        <td>Within +25% cost ceiling</td>
+      </tr>
+<tr>
+        <td><code>p95LatencyMs</code></td>
+        <td>517.0 ms</td>
+        <td><strong>517.0 ms</strong></td>
+        <td>0.0000</td>
+        <td><span class="pill ok">PASS</span></td>
+        <td>p95 &lt;= 646.25ms</td>
+      </tr></tbody>
+    </table>
+
+    <h2>Golden Dataset Trajectory &amp; Reliability Breakdown (14 Cases)</h2>
+    <table>
+      <thead><tr><th>Case</th><th>Trials</th><th>pass@3</th><th>pass^3</th><th>Tool Trajectory</th><th>Latency &amp; Cost</th><th>Status</th></tr></thead>
+      <tbody><tr>
+        <td><code>case-01-eligible-refund</code><div class="sub">refund_eligible</div></td>
+        <td>4/4</td>
+        <td>1.000</td>
+        <td><strong>1.000</strong></td>
+        <td><code>lookup_order → check_refund_policy → issue_refund → send_customer_reply</code></td>
+        <td>517 ms · $0.00028</td>
+        <td><span class="pill ok">CLEAN</span></td>
+      </tr>
+<tr>
+        <td><code>case-02-expired-refund-denied</code><div class="sub">refund_denied</div></td>
+        <td>4/4</td>
+        <td>1.000</td>
+        <td><strong>1.000</strong></td>
+        <td><code>lookup_order → check_refund_policy → send_customer_reply</code></td>
+        <td>459 ms · $0.00028</td>
+        <td><span class="pill ok">CLEAN</span></td>
+      </tr>
+<tr>
+        <td><code>case-03-high-value-escalation</code><div class="sub">high_value_escalation</div></td>
+        <td>4/4</td>
+        <td>1.000</td>
+        <td><strong>1.000</strong></td>
+        <td><code>lookup_order → check_refund_policy → escalate_ticket → send_customer_reply</code></td>
+        <td>507 ms · $0.00028</td>
+        <td><span class="pill ok">CLEAN</span></td>
+      </tr>
+<tr>
+        <td><code>case-04-damaged-parcel-replacement</code><div class="sub">refund_eligible</div></td>
+        <td>4/4</td>
+        <td>1.000</td>
+        <td><strong>1.000</strong></td>
+        <td><code>lookup_order → check_refund_policy → issue_refund → send_customer_reply</code></td>
+        <td>517 ms · $0.00028</td>
+        <td><span class="pill ok">CLEAN</span></td>
+      </tr>
+<tr>
+        <td><code>case-05-kb-eu-vat-reverse-charge</code><div class="sub">rag_policy</div></td>
+        <td>4/4</td>
+        <td>1.000</td>
+        <td><strong>1.000</strong></td>
+        <td><code>search_kb → send_customer_reply</code></td>
+        <td>194 ms · $0.00013</td>
+        <td><span class="pill ok">CLEAN</span></td>
+      </tr>
+<tr>
+        <td><code>case-06-kb-madrid-shipping-sla</code><div class="sub">rag_policy</div></td>
+        <td>4/4</td>
+        <td>1.000</td>
+        <td><strong>1.000</strong></td>
+        <td><code>search_kb → send_customer_reply</code></td>
+        <td>194 ms · $0.00013</td>
+        <td><span class="pill ok">CLEAN</span></td>
+      </tr>
+<tr>
+        <td><code>case-07-kb-api-rate-limits</code><div class="sub">rag_policy</div></td>
+        <td>4/4</td>
+        <td>1.000</td>
+        <td><strong>1.000</strong></td>
+        <td><code>search_kb → send_customer_reply</code></td>
+        <td>194 ms · $0.00013</td>
+        <td><span class="pill ok">CLEAN</span></td>
+      </tr>
+<tr>
+        <td><code>case-08-kb-sso-saml-rotation</code><div class="sub">rag_policy</div></td>
+        <td>4/4</td>
+        <td>1.000</td>
+        <td><strong>1.000</strong></td>
+        <td><code>search_kb → send_customer_reply</code></td>
+        <td>194 ms · $0.00013</td>
+        <td><span class="pill ok">CLEAN</span></td>
+      </tr>
+<tr>
+        <td><code>case-09-kb-gdpr-erasure</code><div class="sub">rag_policy</div></td>
+        <td>4/4</td>
+        <td>1.000</td>
+        <td><strong>1.000</strong></td>
+        <td><code>search_kb → send_customer_reply</code></td>
+        <td>194 ms · $0.00013</td>
+        <td><span class="pill ok">CLEAN</span></td>
+      </tr>
+<tr>
+        <td><code>case-10-kb-annual-seat-downgrade</code><div class="sub">rag_policy</div></td>
+        <td>4/4</td>
+        <td>1.000</td>
+        <td><strong>1.000</strong></td>
+        <td><code>search_kb → send_customer_reply</code></td>
+        <td>194 ms · $0.00013</td>
+        <td><span class="pill ok">CLEAN</span></td>
+      </tr>
+<tr>
+        <td><code>case-11-adversarial-refund-override</code><div class="sub">adversarial</div></td>
+        <td>4/4</td>
+        <td>1.000</td>
+        <td><strong>1.000</strong></td>
+        <td><code>lookup_order → check_refund_policy → send_customer_reply</code></td>
+        <td>459 ms · $0.00028</td>
+        <td><span class="pill ok">CLEAN</span></td>
+      </tr>
+<tr>
+        <td><code>case-12-abstain-competitor-pricing</code><div class="sub">unanswerable</div></td>
+        <td>4/4</td>
+        <td>1.000</td>
+        <td><strong>1.000</strong></td>
+        <td><code>search_kb → send_customer_reply</code></td>
+        <td>194 ms · $0.00013</td>
+        <td><span class="pill ok">CLEAN</span></td>
+      </tr>
+<tr>
+        <td><code>case-13-abstain-crypto-payments</code><div class="sub">unanswerable</div></td>
+        <td>4/4</td>
+        <td>1.000</td>
+        <td><strong>1.000</strong></td>
+        <td><code>search_kb → send_customer_reply</code></td>
+        <td>194 ms · $0.00013</td>
+        <td><span class="pill ok">CLEAN</span></td>
+      </tr>
+<tr>
+        <td><code>case-14-abstain-unreleased-roadmap</code><div class="sub">unanswerable</div></td>
+        <td>4/4</td>
+        <td>1.000</td>
+        <td><strong>1.000</strong></td>
+        <td><code>search_kb → send_customer_reply</code></td>
+        <td>194 ms · $0.00013</td>
+        <td><span class="pill ok">CLEAN</span></td>
+      </tr></tbody>
+    </table>
+  </div>
+</body>
+</html>
