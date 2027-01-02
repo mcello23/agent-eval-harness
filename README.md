@@ -4,7 +4,7 @@
 
 Production evaluation infrastructure built from scratch — not a 20-line wrapper around a third-party quickstart — for testing **tool-calling AI agents and RAG pipelines** on every pull request.
 
-- **Interactive 6-Lab Course:** [Testing AI Agents, RAG & LLM Judges in CI](https://www.marcelo-costa.com/courses/agent-evals)
+- **Interactive 6-Lab Course:** [Testing AI Agents, RAG & LLM Judges in CI](https://www.marcelo-costa.com/courses/agent-evals · [Watch Full 2K YouTube Course](https://www.youtube.com/watch?v=VJyirK7AjTY))
 - **Break-and-Fix Companion Workshop:** [mcello23/agent-eval-workshop](https://github.com/mcello23/agent-eval-workshop)
 
 ---
